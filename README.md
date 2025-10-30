@@ -1,144 +1,166 @@
-# VibeFind
+# 🌆 VibeFind
 
-A web application that recommends places in Dubai based on user queries and current weather conditions.
+**VibeFind** is a Django web application that recommends places in **Dubai** based on user queries and current weather conditions.  
+It uses **Qdrant** for vector search, **SentenceTransformer** for embeddings, **Groq** (optional) for keyword generation, and **OpenWeather** for weather data.
 
-This repository has been cleaned for public release. It no longer contains deployment files for Railway and does not include any secret credentials.
+---
 
-## Quick local setup
+## Features
+- Semantic place recommendations (vector search)
+- Weather-aware suggestions using OpenWeather
+- Optional LLM-powered keyword enhancement (Groq)
+- Simple local setup for experimentation
 
-These steps get VibeFind running locally. The app expects credentials to be provided via environment variables (see `.env.example`). Do NOT commit a `.env` file with real secrets.
+---
 
-1. Create and activate a virtual environment
+## Tech Stack
+- **Backend:** Django, Python  
+- **Vector DB:** Qdrant (cloud or self-hosted)  
+- **Embeddings:** `sentence-transformers` (`all-MiniLM-L6-v2`)  
+- **APIs:** Groq (optional), OpenWeather  
+- **Env management:** `python-dotenv`
 
+---
+
+## Quick Local Setup
+
+> Tested on Windows PowerShell. Adjust commands for macOS/Linux (use `python3` and `source env/bin/activate`).
+
+## 1. Clone repo and enter directory
+```bash
+git clone https://github.com/yourusername/vibefind.git
+cd vibefind
+```
+
+## 2. Create and activate a virtual environment
+
+### Windows (PowerShell)
 ```powershell
-# Windows (PowerShell)
 python -m venv env
 env\Scripts\Activate.ps1
 ```
 
-2. Install dependencies
+---
 
+## 3. Install dependencies
 ```powershell
 pip install -r requirements.txt
 ```
 
-3. Copy `.env.example` to `.env` and fill in your credentials
+---
 
+## 4. Set up environment variables
+
+Copy `.env.example` to `.env` and fill in your API credentials:
 ```powershell
 copy .env.example .env
-# Then edit .env and set the values (QDRANT_*, GROQ_API_KEY, OPENWEATHER_API_KEY, SECRET_KEY)
+# Edit .env with your API keys
 ```
 
-4. Apply Django migrations (this will create a fresh local database)
+You’ll need to set:
+```
+QDRANT_ENDPOINT=
+QDRANT_API_KEY=
+GROQ_API_KEY=
+OPENWEATHER_API_KEY=
+SECRET_KEY=
+COLLECTION_NAME=final_places3
+```
 
+---
+
+# 🗃️ Dataset: places.csv
+
+The app uses `places.csv` as its dataset for recommendations.
+
+### Format requirements
+- The CSV must contain a column named `keywords`.
+- Other optional columns include:  
+  `name`, `category`, `location`, `details`, `image_url`, `map_link`, `page_url`.
+
+### Example workflow
+1. Place your `places.csv` in the project root.  
+2. Ensure your `.env` is correctly configured with Qdrant credentials.  
+3. Run:
+   ```powershell
+   python qdrant_upload.py
+   ```
+
+### This script:
+- Reads `places.csv`
+- Generates embeddings using `SentenceTransformer`
+- Uploads vectors and metadata to Qdrant
+
+---
+
+# ☁️ Required API Keys
+
+### 🔹 Groq (LLM for keyword generation)
+1. Visit [Groq](https://console.groq.com/home) and sign up.  
+2. Generate an API key from the dashboard.  
+3. Add it to `.env` as:
+   ```
+   GROQ_API_KEY=your_key
+   ```
+
+### 🔹 OpenWeather (Weather data)
+1. Go to [OpenWeather](https://openweathermap.org/) and create a free account.  
+2. Generate an API key under “API Keys”.  
+3. Add it to `.env` as:
+   ```
+   OPENWEATHER_API_KEY=your_key
+   ```
+
+### 🔹 Qdrant (Vector storage)
+1. Sign up at [Qdrant Cloud](https://cloud.qdrant.io/) or self-host from [Qdrant.tech](https://qdrant.tech/).  
+2. Create a project and note the endpoint and API key.  
+3. Add to `.env` as:
+   ```
+   QDRANT_ENDPOINT=https://your-endpoint
+   QDRANT_API_KEY=your_api_key
+   ```
+
+---
+
+# 🧠 Uploading Data to Qdrant (Step-by-Step)
+
+1. Ensure `.env` is correctly filled with `QDRANT_ENDPOINT` and `QDRANT_API_KEY`.  
+2. Place your `places.csv` file in the repository root.  
+3. Run:
+   ```powershell
+   python qdrant_upload.py
+   ```
+4. The script will:
+   - Load the CSV  
+   - Generate embeddings via `SentenceTransformer('all-MiniLM-L6-v2')`  
+   - Upload data in batches to Qdrant under your chosen `COLLECTION_NAME`
+
+---
+
+# ▶️ Running the App Locally
+
+After data upload, run the web app:
 ```powershell
 python manage.py migrate
-```
-
-5. (Optional) If you want to populate Qdrant with your own `places.csv`, place the file in the repo root and run:
-
-```powershell
-python qdrant_upload.py
-```
-
-This script will read `places.csv`, generate embeddings (using `SentenceTransformer`) and upload them to the Qdrant collection defined by `COLLECTION_NAME` in your `.env`.
-
-6. Start the development server
-
-```powershell
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/ in your browser.
-
-## Notes & security
-
-- The repository intentionally does not include `db.sqlite3` or `.env`. Add secrets to your local `.env` only.
-- Required environment variables (see `.env.example`): `QDRANT_ENDPOINT`, `QDRANT_API_KEY`, `GROQ_API_KEY`, `OPENWEATHER_API_KEY`, `COLLECTION_NAME`, `SECRET_KEY`.
-- If you don't plan to use Qdrant or the LLM features, you can leave those values empty, but features that call those services will raise clear errors.
-
-## How to try with your `places.csv`
-
-1. Drop a CSV named `places.csv` in the repo root. The script expects a `keywords` column (see `qdrant_upload.py`).
-2. Ensure `QDRANT_ENDPOINT` and `QDRANT_API_KEY` are set in `.env`.
-3. Run `python qdrant_upload.py` to create the collection and upload vectors.
-
-## If you previously used Railway
-
-- Railway-specific files and automatic deploy instructions have been removed from this public repository. If you want to deploy to a cloud platform, consult that platform's docs and set environment variables in the deployment settings (do not commit them).
-
-## Dataset (`places.csv`) and how the data is used
-
-- The `places.csv` file is treated as the dataset for this project. To try the recommendation features locally, place your `places.csv` file in the repository root. The upload script `qdrant_upload.py` reads this file, generates embeddings from the `keywords` column, and uploads vectors and payloads to the Qdrant collection.
-- The CSV must contain a `keywords` column (string of keywords per place). Other columns (name, category, location, details, image_url, map_link, page_url) are preserved in the payload and returned by the app.
-
-## Getting API keys (Groq, OpenWeather, Qdrant)
-
-Below are short instructions and links to create accounts and obtain the API keys required by this project.
-
-- Groq (LLM used for keyword generation)
-	1. Visit https://www.groq.ai/ and create an account.
-	2. After logging in, go to the API / Keys section and create an API key.
-	3. Copy the key and add it to your local `.env` as `GROQ_API_KEY`.
-
-- OpenWeather (weather data)
-	1. Visit https://openweathermap.org/ and sign up for a free account.
-	2. In your account dashboard, create an API key (often called "API keys" or "appid").
-	3. Copy the key and add it to your local `.env` as `OPENWEATHER_API_KEY`.
-
-- Qdrant (vector storage)
-	1. For a managed service, visit https://cloud.qdrant.io/ and sign up; or self-host using https://qdrant.tech/.
-	2. Create a project/cluster and obtain the HTTP endpoint (URL) and an API key/token.
-	3. Add the endpoint to `.env` as `QDRANT_ENDPOINT` and the token as `QDRANT_API_KEY`.
-	4. Choose a `COLLECTION_NAME` (default in this repo: `final_places3`).
-
-Note: After creating each key, keep them local only — do not commit them to git. Use the `.env` file to store them and ensure `.env` is listed in `.gitignore` (already included).
-
-## Where to put credentials
-
-- Copy `.env.example` to `.env` at the repository root:
-
-```powershell
-copy .env.example .env
-# Edit .env with your keys (use a text editor)
-```
-
-- The project reads environment variables from `.env` via `python-dotenv` when running locally. Keep the `.env` file private and never push it to GitHub.
-
-## Uploading `places.csv` to Qdrant (step-by-step)
-
-1. Ensure you have added `QDRANT_ENDPOINT` and `QDRANT_API_KEY` to your local `.env`.
-2. Place your `places.csv` in the repository root. The CSV must include a `keywords` column.
-3. (Optional) If you haven't installed dependencies yet:
-
-```powershell
-pip install -r requirements.txt
-```
-
-4. Run the uploader script. This will generate embeddings using `SentenceTransformer` and upload them in batches to Qdrant.
-
-```powershell
-python qdrant_upload.py
-```
-
-5. After upload, the collection named in `COLLECTION_NAME` will contain vectors and payloads. The web app (when run locally) will query that collection to serve recommendations.
-
-## Notes about model downloads and runtime
-
-- `qdrant_upload.py` uses `SentenceTransformer('all-MiniLM-L6-v2')` which downloads a small model the first time you run it. Ensure you have internet access and some free disk space.
-- The Groq LLM is called at runtime by `main/agents.py` if `GROQ_API_KEY` is present. If you do not provide an LLM key, that feature will raise a clear error — you can still test Qdrant-only functionality.
+Then open your browser at  
+👉 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 
 ---
 
-If you'd like, I can also add:
-- a tiny `scripts/validate_env.py` that checks required env vars and prints friendly messages before running `qdrant_upload.py` or the server
-- an example `places.csv` with a couple of rows (synthetic) to help new users try the upload locally
+# 🧩 Notes
 
-Tell me which of those extras you'd like and I will add them.
+- The first run of `qdrant_upload.py` will download the **SentenceTransformer** model. Ensure you have an internet connection.  
+- Without a valid `GROQ_API_KEY`, keyword generation will be disabled, but you can still test Qdrant-only features.  
+- The app uses environment variables managed by **python-dotenv** for smooth local development.
 
 ---
 
-If you'd like, I can also:
-- create a small CONTRIBUTING.md with instructions for contributors
-- add a GitHub Actions workflow for tests (if you want CI)
-- add a short script that validates `.env` has required keys before running `qdrant_upload.py`
+# ✨ Author
+
+**Muhammed Mirza Villantakath**  
+📍 University of Birmingham Dubai  
+💼 [LinkedIn](https://linkedin.com/in/mirza-villan) | 🧠 AI & Software Enthusiast
+
