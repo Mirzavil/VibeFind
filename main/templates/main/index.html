@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VibeFind helps you discover the perfect places based on your mood. Tell us how you feel, and we'll find experiences that match your vibe.">
+    <meta name="keywords" content="travel recommendation, mood-based travel, experience finder">
+    <meta property="og:title" content="VibeFind | Discover Your Perfect Experience">
+    <meta property="og:description" content="Tell us how you feel, and we'll find the perfect experience for you.">
+    <meta property="og:type" content="website">
+    <title>VibeFind | Discover Your Perfect Experience</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <script>
+        var csrf = '{{ csrf_token }}';
+    </script>
+    <script src="https://cdn.userway.org/widget.js" data-account="xGGKLTjx6Y" data-position="bl"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            function positionUserWayWidget() {
+                const userwayInterval = setInterval(function() {
+                    const widget = document.querySelector('[id^="userway-widget"]');
+                    const icon = document.getElementById('userway-widget-access-icon');
+                    
+                    if (widget) {
+                        widget.style.left = '20px';
+                        widget.style.right = 'auto';
+                        widget.style.top = '80px';
+                        widget.style.position = 'fixed';
+                        clearInterval(userwayInterval);
+                    }
+                    
+                    if (icon) {
+                        icon.style.left = '20px';
+                        icon.style.right = 'auto';
+                        icon.style.position = 'fixed';
+                    }
+                }, 500);
+                
+                setTimeout(function() {
+                    clearInterval(userwayInterval);
+                }, 10000);
+            }
+            
+            positionUserWayWidget();
+            window.addEventListener('load', positionUserWayWidget);
+        });
+    </script>
+</head>
+<body>
+    <div class="theme-toggle">
+        <input type="checkbox" id="darkModeToggle" class="toggle-input">
+        <label for="darkModeToggle" class="toggle-label">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4m12.8-12.8 1.4-1.4"/>
+            </svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 A7 7 0 0 0 21 12.8z"/>
+            </svg>
+        </label>
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">VibeFind</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/about/" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title slide-up">Discover your <span class="highlight">perfect</span> experience</h1>
+                <p class="hero-subtitle slide-up delay-1">Tell us how you feel, and we'll find the perfect place for you.</p>
+                <div class="hero-buttons slide-up delay-2">
+                    <button id="findBtn" class="btn-primary">Find My Vibe</button>
+                    <button id="exploreBtn" class="btn-secondary">Explore Popular Places</button>
+                </div>
+                
+                <div id="searchForm" class="search-form">
+                    <form id="queryForm" method="POST" action="/results/" onsubmit="return validateForm()">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+                        <div class="input-wrapper">
+                            <input type="text" class="search-input" id="queryInput" name="query" placeholder="How are you feeling today? Where would you like to go?" autocomplete="off" autofocus>
+                            <div class="error-message" id="queryError">Please enter a query before submitting.</div>
+                        </div>
+                        <button type="submit" class="btn-primary search-submit">Discover Places</button>
+                    </form>
+                    <button id="backBtn" class="back-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Back
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-element sphere-1"></div>
+                <div class="visual-element sphere-2"></div>
+                <div class="visual-element sphere-3"></div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-arrow"></div>
+                <div class="scroll-text">Scroll to explore</div>
+            </div>
+        </section>
+        
+        <section id="featuresSection" class="features-section">
+            <div class="container">
+                <h2 class="section-title fade-in">Why VibeFind?</h2>
+                <div class="features-grid">
+                    <div class="feature-card fade-in delay-1">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Personalized Recommendations</h3>
+                        <p class="feature-desc">Get customized suggestions based on your current mood and preferences.</p>
+                    </div>
+                    <div class="feature-card fade-in delay-2">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Mood Recognition</h3>
+                        <p class="feature-desc">Our smart algorithm understands how you feel and what might brighten your day.</p>
+                    </div>
+                    <div class="feature-card fade-in delay-3">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                <line x1="4" y1="22" x2="4" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Curated Experiences</h3>
+                        <p class="feature-desc">Discover hand-picked locations and activities that match your vibe perfectly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="attractionsSection" class="attractions-section">
+            <div class="container">
+                <h2 class="section-title">Popular Destinations</h2>
+                
+                <div class="attractions-container">
+                    <div id="attractionsTrack" class="attractions-track">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to find your perfect vibe?</h2>
+                    <p class="cta-text">Tell us how you're feeling, and we'll guide you to experiences that match your mood.</p>
+                    <button id="ctaFindBtn" class="btn-primary cta-button">Find My Vibe</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2025 VibeFind. All rights reserved. <a href="/privacy-policy/" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
+        </div>
+    </footer>
+    
+    <script src="{% static 'main/js/vibefind.js' %}"></script>
+    <script>
+        function validateForm() {
+            const queryInput = document.getElementById('queryInput');
+            const queryError = document.getElementById('queryError');
+            const inputWrapper = document.querySelector('.input-wrapper');
+            
+            // Trim to remove whitespace
+            if (!queryInput.value.trim()) {
+                // Show error message
+                queryError.style.display = 'block';
+                
+                // Add shake animation
+                inputWrapper.classList.add('error-shake');
+                
+                // Remove animation class after animation completes
+                setTimeout(() => {
+                    inputWrapper.classList.remove('error-shake');
+                }, 500);
+                
+                // Focus back on input
+                queryInput.focus();
+                
+                // Prevent form submission
+                return false;
+            } else {
+                // Hide error message if it was previously shown
+                queryError.style.display = 'none';
+                return true;
+            }
+        }
+    </script>
+</body>
+</html>

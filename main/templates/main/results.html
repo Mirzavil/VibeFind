@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VibeFind helps you discover the perfect places based on your mood. Find personalized travel experiences.">
+  <meta name="keywords" content="travel recommendation, mood-based travel, experience finder">
+  <meta property="og:title" content="VibeFind | Your Personalized Experience Results">
+  <meta property="og:description" content="Discover the perfect places that match your vibe.">
+  <meta property="og:type" content="website">
+  <title>Results - VibeFind</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'main/css/results.css' %}">
+  <script src="https://cdn.userway.org/widget.js" data-account="xGGKLTjx6Y" data-position="bl"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      function positionUserWayWidget() {
+        const userwayInterval = setInterval(function() {
+          const widget = document.querySelector('[id^="userway-widget"]');
+          const icon = document.getElementById('userway-widget-access-icon');
+          
+          if (widget) {
+            widget.style.left = '20px';
+            widget.style.right = 'auto';
+            widget.style.top = '80px';
+            widget.style.position = 'fixed';
+            clearInterval(userwayInterval);
+          }
+          
+          if (icon) {
+            icon.style.left = '20px';
+            icon.style.right = 'auto';
+            icon.style.position = 'fixed';
+          }
+        }, 500);
+        
+        setTimeout(function() {
+          clearInterval(userwayInterval);
+        }, 10000);
+      }
+      
+      positionUserWayWidget();
+      window.addEventListener('load', positionUserWayWidget);
+    });
+  </script>
+</head>
+<body>
+  <div class="theme-toggle">
+    <input type="checkbox" id="darkModeToggle" class="toggle-input">
+    <label for="darkModeToggle" class="toggle-label">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 A7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </label>
+  </div>
+  
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="logo">VibeFind</a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/about/" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <div class="results-title-container">
+      <h1 class="results-title">Experiences perfect for your vibe</h1>
+      {% if query %}
+        <p class="results-subtitle">Here's what we found for: <span class="search-query">"{{ query }}"</span></p>
+      {% else %}
+        <p class="results-subtitle">We've curated these places based on your preferences</p>
+      {% endif %}
+      <p class="ai-disclaimer" style="font-size: 0.9em; opacity: 0.7; margin-top: 10px;">Recommendations are made using AI. AI can make mistakes.</p>
+    </div>
+    
+    {% if results %}
+      <div class="cards-container">
+        {% for rec in results %}
+          <div class="card">
+            <div class="card-img-container">
+              {% if rec.image_url %}
+                <img src="{{ rec.image_url }}" alt="{{ rec.name }}">
+              {% else %}
+                <img src="https://via.placeholder.com/350x200?text=No+Image" alt="No Image">
+              {% endif %}
+              
+              {% if rec.category %}
+                <div class="card-badge">{{ rec.category }}</div>
+              {% endif %}
+            </div>
+            <div class="card-content">
+              <h2>{{ rec.name }}</h2>
+              
+              <div class="card-meta">
+                {% if rec.location %}
+                  <div class="location">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {{ rec.location }}
+                  </div>
+                {% endif %}
+                
+                {% if rec.price_level %}
+                  <div class="category">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="12" y1="1" x2="12" y2="23"></line>
+                      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    {{ rec.price_level|yesno:"$$$$,$$$,$$,$" }}
+                  </div>
+                {% endif %}
+              </div>
+              
+              {% if rec.rating %}
+                <div class="star-rating">
+                  <div class="stars">
+                    {% with ''|center:5 as range %}
+                      {% for _ in range %}
+                        {% if forloop.counter <= rec.rating %}
+                          <span class="star">★</span>
+                        {% else %}
+                          <span class="star" style="opacity: 0.3">★</span>
+                        {% endif %}
+                      {% endfor %}
+                    {% endwith %}
+                  </div>
+                  <span class="rating-value">{{ rec.rating }}</span>
+                </div>
+              {% endif %}
+              
+              <p class="description">{{ rec.description }}</p>
+              
+              <div class="links">
+                {% if rec.map_link %}
+                  <a href="{{ rec.map_link }}" target="_blank" class="btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: -2px; margin-right: 4px;">
+                      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                      <line x1="8" y1="2" x2="8" y2="18"></line>
+                      <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    View on Map
+                  </a>
+                {% endif %}
+                {% if rec.page_url %}
+                  <a href="{{ rec.page_url }}" target="_blank" class="btn-secondary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: -2px; margin-right: 4px;">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                    Visit Website
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-results-container">
+        <div class="no-results-icon">🔍</div>
+        <h2 class="no-results">No places match your vibe yet</h2>
+        <p class="no-results-desc">We couldn't find any experiences that match your query. Try different keywords or explore our popular destinations.</p>
+        <a href="/" class="try-again-btn">Try Another Search</a>
+      </div>
+    {% endif %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 VibeFind. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <script src="{% static 'main/js/vibefind.js' %}"></script>
+</body>
+</html>

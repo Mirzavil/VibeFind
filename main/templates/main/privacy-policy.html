@@ -1,0 +1,375 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | VibeFind</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <script src="https://cdn.userway.org/widget.js" data-account="xGGKLTjx6Y" data-position="bl"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            function positionUserWayWidget() {
+                const userwayInterval = setInterval(function() {
+                    const widget = document.querySelector('[id^="userway-widget"]');
+                    const icon = document.getElementById('userway-widget-access-icon');
+                    
+                    if (widget) {
+                        widget.style.left = '20px';
+                        widget.style.right = 'auto';
+                        widget.style.top = '80px';
+                        widget.style.position = 'fixed';
+                        clearInterval(userwayInterval);
+                    }
+                    
+                    if (icon) {
+                        icon.style.left = '20px';
+                        icon.style.right = 'auto';
+                        icon.style.position = 'fixed';
+                    }
+                }, 500);
+                
+                setTimeout(function() {
+                    clearInterval(userwayInterval);
+                }, 10000);
+            }
+            
+            positionUserWayWidget();
+            window.addEventListener('load', positionUserWayWidget);
+        });
+    </script>
+    <style>
+        .privacy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 120px 20px 40px; /* Increased top padding to avoid header overlap */
+        }
+        .privacy-container h1 {
+            margin-bottom: 30px;
+            color: var(--color-primary);
+        }
+        .policy-section {
+            margin-bottom: 15px;
+            border: 1px solid rgba(127, 127, 127, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .section-header {
+            background-color: rgba(127, 127, 127, 0.1);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        .section-header:hover {
+            background-color: rgba(127, 127, 127, 0.2);
+        }
+        .section-toggle {
+            transform: rotate(0deg);
+            transition: transform 0.3s ease;
+        }
+        .section-toggle.open {
+            transform: rotate(180deg);
+        }
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 20px;
+        }
+        .section-content.open {
+            max-height: 2000px;
+            padding: 20px;
+        }
+        .privacy-container ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        .privacy-container li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .privacy-container p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle">
+        <input type="checkbox" id="darkModeToggle" class="toggle-input">
+        <label for="darkModeToggle" class="toggle-label">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4m12.8-12.8 1.4-1.4"/>
+            </svg>
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3 A7 7 0 0 0 21 12.8z"/>
+            </svg>
+        </label>
+    </div>
+
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">VibeFind</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/about/" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="privacy-container">
+            <h1>Privacy Policy</h1>
+            
+            <p>Last updated: April 17, 2025</p>
+            
+            <p>This Privacy Policy describes how VibeFind ("we", "us", or "our") collects, uses, and discloses your information when you use our website and services.</p>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>1. Information We Collect</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>In line with our data minimization principles, we collect and process only the minimum data necessary to provide our service:</p>
+                    
+                    <ul>
+                        <li><strong>Query Information:</strong> The queries you submit when using our recommendation service.</li>
+                        <li><strong>Technical Information:</strong> Your IP address and basic device information necessary for processing your requests.</li>
+                    </ul>
+                    
+                    <p>Our service does not require user accounts or registration, and we do not store long-term personalized data.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>2. How We Use Your Information</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>We adhere to purpose limitation principles and use your data solely for:</p>
+                    
+                    <ul>
+                        <li>Processing your query to generate relevant place recommendations</li>
+                        <li>Improving our recommendation algorithms</li>
+                        <li>Ensuring the security and functionality of our service</li>
+                    </ul>
+                    
+                    <p>Your data is processed only long enough to generate recommendations and is not retained for longer than necessary for these purposes.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>3. Data Sharing and Disclosure</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>We may share your information with:</p>
+                    
+                    <ul>
+                        <li><strong>Service Providers:</strong> Third-party API services including OpenWeather API, GroqCloud, Qdrant Cloud, and VisitDubai API for the sole purpose of generating recommendations.</li>
+                        <li><strong>Legal Requirements:</strong> When required by applicable law, legal process, or government requests.</li>
+                    </ul>
+                    
+                    <p>We do not sell or rent your personal information to third parties.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>4. Data Security</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>We implement appropriate technical and organizational measures to protect your data against unauthorized access, alteration, disclosure, or destruction.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>5. External API Usage</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>Our service relies on multiple external APIs:</p>
+                    
+                    <ul>
+                        <li>OpenWeather API for weather data</li>
+                        <li>GroqCloud for Llama-3 access</li>
+                        <li>Qdrant Cloud for vector database</li>
+                        <li>VisitDubai API for place information</li>
+                    </ul>
+                    
+                    <p>We adhere to each service's terms by respecting usage limits, rate limits, attribution requirements, and data usage restrictions. The data obtained from these APIs is used solely for generating recommendations in our application.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>6. Information Accuracy</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>Place information is sourced from reliable external APIs, yet details such as opening hours or venue offerings might change over time. While we strive to provide accurate recommendations by analyzing your queries against this data, there is a potential for outdated or misinterpreted information.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>7. GDPR Compliance</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>For users protected by the General Data Protection Regulation (GDPR), we recognize and respect your rights to:</p>
+                    
+                    <ul>
+                        <li><strong>Access:</strong> Request copies of your personal data we process.</li>
+                        <li><strong>Rectification:</strong> Request correction of inaccurate data about you.</li>
+                        <li><strong>Erasure:</strong> Request deletion of your personal data in certain circumstances.</li>
+                        <li><strong>Restriction:</strong> Request restriction of processing in certain scenarios.</li>
+                        <li><strong>Object:</strong> Object to processing of your personal data.</li>
+                        <li><strong>Data Portability:</strong> Receive your data in a structured, commonly used format.</li>
+                        <li><strong>Withdraw Consent:</strong> Withdraw consent where processing is based on consent.</li>
+                    </ul>
+                    
+                    <p>To exercise any of these rights, please contact us using the contact information provided below.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>8. Data Transfers</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>Any personal data processed may be transferred to countries with different data protection laws. When transferring data outside the UAE or EEA, we ensure appropriate safeguards are in place to protect your information.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>9. Changes to This Privacy Policy</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>10. Liability Limitation</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>As a non-commercial project, our liability regarding the accuracy of information provided is limited in accordance with applicable law.</p>
+                </div>
+            </div>
+            
+            <div class="policy-section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>11. Contact Us</span>
+                    <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+                    <p>Email: mxv219@student.bham.ac.uk</p>
+                </div>
+            </div>
+            
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>© 2025 VibeFind. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Toggle section expand/collapse
+        function toggleSection(element) {
+            const content = element.nextElementSibling;
+            const toggle = element.querySelector('.section-toggle');
+            
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+        
+        // First section auto-open on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstSection = document.querySelector('.policy-section');
+            if (firstSection) {
+                const firstHeader = firstSection.querySelector('.section-header');
+                if (firstHeader) {
+                    toggleSection(firstHeader);
+                }
+            }
+        });
+        
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.checked = true;
+        }
+        
+        darkModeToggle.addEventListener('change', () => {
+            if (darkModeToggle.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+    </script>
+    
+    <script src="{% static 'main/js/vibefind.js' %}"></script>
+</body>
+</html>
